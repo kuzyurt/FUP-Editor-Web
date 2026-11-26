@@ -1,29 +1,33 @@
 # FUP Editor Web
 
-## Overview
-The FUP (FUP=FBF=Function Block Diagram) SPS / IEC 61131‑3 Editor Web project is an web-based application designed for editing and managing features of the FUP (Feature Update Protocol). This documentation provides insights into the setup instructions.
+Web-based IEC 61131-3 Function Block Diagram (FBD / FUP) editor and PLC logic simulator built with React, TypeScript, and Vite.
 
+Live demo: [fup-editor-web.vercel.app](https://fup-editor-web.vercel.app)
 
-## Setup Instructions
-1. **Prerequisites:** Ensure you have [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) installed on your machine.
-2. **Clone the repository:**
-   ```bash
-   git clone https://github.com/kuzyurt/FUP_Editor_Web543654.git
-   cd FUP_Editor_Web543654
-   ```
-3. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-4. **Start the application:**
-   ```bash
-   npm start
-   ```
-5. **Access the application:** Open your browser and go to `http://localhost:3000`.
+## Features
 
+- Visual Function Block Diagram editor with smart wiring and variable mapping (%I, %Q, %M)
+- Interactive PLC logic simulation mode
+- IEC 61131-3 Structured Control Language (SCL) code generation
+- Truth table generator
+- JSON project import/export, built-in example circuits, and PDF export
 
+## Development
 
-## Conclusion
-FUP Editor Web is a powerful tool for managing FUPs effectively, with ongoing development for new features and enhancements.
+```bash
+git clone https://github.com/kuzyurt/FUP-Editor-Web.git
+cd FUP-Editor-Web
+npm install
+npm run dev
+```
 
-For help or contributions, please reach out or check the issues section on GitHub.
+Then open http://localhost:3000.
+
+## Scripts
+
+- 
+pm run dev — start local Vite dev server on port 3000
+- 
+pm run build — production build to dist/
+- 
+pm run preview — preview production build locally
