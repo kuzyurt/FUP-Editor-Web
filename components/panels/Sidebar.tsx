@@ -55,8 +55,8 @@ const ADV_BLOCKS: PaletteDef[] = [
 
 const Sidebar: React.FC<SidebarProps> = ({ onDragStart }) => {
     const Section = ({ title, items, cols = 2 }: { title: string; items: PaletteDef[]; cols?: 1 | 2 }) => (
-        <div className="mb-2">
-            <div className="text-neutral-500 text-[10px] font-semibold uppercase tracking-wider mb-1 px-0.5">
+        <div className="mb-1.5 last:mb-0">
+            <div className="text-neutral-500 text-[10px] font-semibold uppercase tracking-wider mb-0.5 px-0.5 leading-tight">
                 {title}
             </div>
             <div className={`grid gap-1 ${cols === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -66,7 +66,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onDragStart }) => {
                         title={item.hint}
                         draggable
                         onDragStart={(e) => onDragStart(e, item.type)}
-                        className="bg-neutral-800/90 border border-neutral-700/80 px-1.5 py-1 rounded text-[11px] font-medium text-neutral-200 cursor-grab active:cursor-grabbing hover:border-accent hover:bg-neutral-700/80 transition-colors truncate text-center"
+                        className="bg-neutral-800/90 border border-neutral-700/80 px-1.5 py-[3px] rounded text-[11px] font-medium text-neutral-200 cursor-grab active:cursor-grabbing hover:border-accent hover:bg-neutral-700/80 transition-colors truncate text-center leading-tight"
                     >
                         {item.label}
                     </div>
