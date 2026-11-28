@@ -4,56 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FUP Editor Web</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'panel-bg': '#252526',
-                        'bg-dark': '#1e1e1e',
-                        'accent': '#007acc',
-                        'border-col': '#3e3e42',
-                        'text-col': '#cccccc',
-                    },
-                    fontFamily: {
-                        sans: ['Segoe UI', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom scrollbar to match original look */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #1e1e1e; }
-        ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #555; }
-        
-        body {
-            user-select: none;
-            overflow: hidden;
-        }
-
-        /* Skeuomorphic Animations & Keyframes */
-        @keyframes floatObj { from {transform: translateY(0);} to {transform: translateY(3px);} }
-        .animate-float { animation: floatObj 1s infinite alternate; }
-        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } 100% { transform: translateX(0); } }
-        .animate-shake { animation: shake 0.3s; }
-    </style>
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "jspdf": "https://esm.sh/jspdf@2.5.1"
-  }
-}
-</script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e1e1e'/%3E%3Crect x='6' y='8' width='14' height='16' rx='2' fill='%23007acc'/%3E%3Cpath d='M2 12h4M2 20h4M20 16h10' stroke='%2398c379' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body class="bg-bg-dark text-text-col h-screen flex flex-col overflow-hidden">
-    <div id="root"></div>
-<script type="module" src="/index.tsx"></script>
+    <div id="root" class="h-full flex flex-col"></div>
+    <script type="module" src="/index.tsx"></script>
 </body>
 </html>

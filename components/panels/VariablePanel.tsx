@@ -1,143 +1,147 @@
-
 import React, { useState } from 'react';
 import { Variable, DataType } from '../../core/types';
 
 interface VariablePanelProps {
     variables: Variable[];
     onAdd: (isIO: boolean) => void;
-    onUpdateName: (oldName: string, newName: string) => void;
-    onUpdateAddress: (name: string, address: string) => void;
-    onUpdateType: (name: string, type: DataType) => void;
-    onUpdateDisplay: (name: string, newVal: string) => void;
-    onToggle: (name: string) => void;
-    onUpdateValue: (name: string, value: number) => void;
-    onDelete: (name: string) => void;
+    onUpdateName: (id: number, newName: string) => void;
+    onUpdateAddress: (id: number, address: string) => void;
+    onUpdateType: (id: number, type: DataType) => void;
+    onUpdateDisplay: (id: number, newVal: string) => void;
+    onToggle: (id: number) => void;
+    onUpdateValue: (id: number, value: number) => void;
+    onDelete: (id: number) => void;
 }
 
-const VariablePanel: React.FC<VariablePanelProps> = ({ 
-    variables, onAdd, onUpdateName, onUpdateAddress, onUpdateType, onUpdateDisplay, onToggle, onUpdateValue, onDelete 
+const VariablePanel: React.FC<VariablePanelProps> = ({
+    variables, onAdd, onUpdateName, onUpdateAddress, onUpdateType, onUpdateDisplay, onToggle, onUpdateValue, onDelete
 }) => {
     const [activeTab, setActiveTab] = useState<'IO' | 'INTERNAL'>('IO');
-    
     const types: DataType[] = ['BOOL', 'INT', 'DINT', 'REAL'];
 
     const ioVars = variables.filter(v => v.address.trim() !== '');
     const internalVars = variables.filter(v => v.address.trim() === '');
+    const visibleVars = activeTab === 'IO' ? ioVars : internalVars;
 
     return (
-        <div id="variable-panel" className="h-[250px] bg-panel-bg border-t border-border-col flex flex-col shrink-0">
-            {/* Tabs Header */}
-            <div className="flex border-b border-border-col bg-[#2d2d2d]">
-                <button 
-                    className={`px-4 py-2 text-xs font-bold transition-colors ${activeTab === 'IO' ? 'bg-[#3e3e42] text-white border-b-2 border-accent' : 'text-gray-400 hover:bg-[#333]'}`}
+        <div id="variable-panel" className="h-[192px] bg-panel-bg border-t border-border-col flex flex-col shrink-0">
+            <div className="flex items-center border-b border-border-col bg-[#2b2b2c] px-1">
+                <button
+                    type="button"
+                    className={`px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${activeTab === 'IO' ? 'bg-panel-bg text-white border-b-2 border-accent' : 'text-neutral-400 hover:text-neutral-200'}`}
                     onClick={() => setActiveTab('IO')}
                 >
-                    I/O MAPPING (Physical)
+                    I/O Tags ({ioVars.length})
                 </button>
-                <button 
-                    className={`px-4 py-2 text-xs font-bold transition-colors ${activeTab === 'INTERNAL' ? 'bg-[#3e3e42] text-white border-b-2 border-accent' : 'text-gray-400 hover:bg-[#333]'}`}
+                <button
+                    type="button"
+                    className={`px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer ${activeTab === 'INTERNAL' ? 'bg-panel-bg text-white border-b-2 border-accent' : 'text-neutral-400 hover:text-neutral-200'}`}
                     onClick={() => setActiveTab('INTERNAL')}
                 >
-                    INTERNAL VARS (Memory)
+                    Memory ({internalVars.length})
                 </button>
-                <div className="flex-grow"></div>
-                <div className="p-1">
-                    <button 
-                        onClick={() => onAdd(activeTab === 'IO')}
-                        className="bg-accent text-white border-none py-1 px-3 rounded cursor-pointer text-xs hover:opacity-90 h-full font-bold"
-                    >
-                        + Add {activeTab === 'IO' ? 'I/O Tag' : 'Internal Tag'}
-                    </button>
-                </div>
+                <div className="flex-grow" />
+                <button
+                    type="button"
+                    onClick={() => onAdd(activeTab === 'IO')}
+                    className="bg-accent text-white py-1 px-2.5 rounded text-[11px] font-semibold hover:opacity-90 cursor-pointer my-1 mr-1"
+                >
+                    + Tag
+                </button>
             </div>
 
-            <div className="overflow-y-auto flex-grow bg-[#1e1e1e]">
-                <table className="w-full border-collapse text-[12px] table-fixed">
+            <div className="overflow-y-auto flex-grow bg-bg-dark">
+                <table className="w-full border-collapse text-xs table-fixed">
                     <thead>
                         <tr>
-                            <th className="text-left p-1 px-2 border-b border-gray-700 bg-[#252526] text-gray-500 sticky top-0 z-10 w-[20%]">Name</th>
+                            <th className="text-left py-1 px-2 border-b border-neutral-800 bg-panel-bg text-neutral-400 sticky top-0 z-10 w-[20%] font-medium">Name</th>
                             {activeTab === 'IO' && (
-                                <th className="text-left p-1 px-2 border-b border-gray-700 bg-[#252526] text-gray-500 sticky top-0 z-10 w-[15%]">Address</th>
+                                <th className="text-left py-1 px-2 border-b border-neutral-800 bg-panel-bg text-neutral-400 sticky top-0 z-10 w-[14%] font-medium">Address</th>
                             )}
-                            <th className="text-left p-1 px-2 border-b border-gray-700 bg-[#252526] text-gray-500 sticky top-0 z-10 w-[15%]">Data Type</th>
-                            <th className="text-left p-1 px-2 border-b border-gray-700 bg-[#252526] text-gray-500 sticky top-0 z-10 w-[25%]">Comment</th>
-                            <th className="text-left p-1 px-2 border-b border-gray-700 bg-[#252526] text-gray-500 sticky top-0 z-10 w-[15%]">Sim Value</th>
-                            <th className="text-left p-1 px-2 border-b border-gray-700 bg-[#252526] text-gray-500 sticky top-0 z-10 w-[10%]"></th>
+                            <th className="text-left py-1 px-2 border-b border-neutral-800 bg-panel-bg text-neutral-400 sticky top-0 z-10 w-[14%] font-medium">Type</th>
+                            <th className="text-left py-1 px-2 border-b border-neutral-800 bg-panel-bg text-neutral-400 sticky top-0 z-10 w-[28%] font-medium">Comment</th>
+                            <th className="text-left py-1 px-2 border-b border-neutral-800 bg-panel-bg text-neutral-400 sticky top-0 z-10 w-[16%] font-medium">Value</th>
+                            <th className="py-1 px-2 border-b border-neutral-800 bg-panel-bg sticky top-0 z-10 w-[8%]"></th>
                         </tr>
                     </thead>
                     <tbody>
-                        {(activeTab === 'IO' ? ioVars : internalVars).map(v => (
-                            <tr key={v.id} className="border-b border-gray-800 hover:bg-white/5 group">
-                                <td className="p-1 px-2">
-                                    <input 
-                                        className="bg-transparent border border-transparent text-gray-300 w-full text-[12px] p-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-sm font-mono"
+                        {visibleVars.map(v => (
+                            <tr key={v.id} className="border-b border-neutral-800/70 hover:bg-white/[0.03] group">
+                                <td className="py-0.5 px-2">
+                                    <input
+                                        className="bg-transparent border border-transparent text-neutral-200 w-full text-xs px-1 py-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-xs font-mono"
                                         value={v.name}
-                                        onChange={(e) => onUpdateName(v.name, e.target.value)}
-                                        placeholder="Tag Name"
+                                        onChange={(e) => onUpdateName(v.id, e.target.value)}
+                                        placeholder="Tag"
                                     />
                                 </td>
                                 {activeTab === 'IO' && (
-                                    <td className="p-1 px-2">
-                                        <input 
-                                            className="bg-transparent border border-transparent text-gray-300 w-full text-[12px] p-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-sm font-mono text-yellow-500"
+                                    <td className="py-0.5 px-2">
+                                        <input
+                                            className="bg-transparent border border-transparent w-full text-xs px-1 py-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-xs font-mono text-amber-400"
                                             value={v.address}
                                             placeholder="%I0.0"
-                                            onChange={(e) => {
-                                                const newAddr = e.target.value;
-                                                onUpdateAddress(v.name, newAddr);
-                                            }}
+                                            onChange={(e) => onUpdateAddress(v.id, e.target.value)}
                                         />
                                     </td>
                                 )}
-                                <td className="p-1 px-2">
-                                    <select 
-                                        className="bg-transparent border border-transparent text-gray-300 w-full text-[12px] p-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-sm cursor-pointer"
+                                <td className="py-0.5 px-2">
+                                    <select
+                                        className="bg-transparent border border-transparent text-neutral-300 w-full text-xs px-1 py-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-xs cursor-pointer"
                                         value={v.dataType}
-                                        onChange={(e) => onUpdateType(v.name, e.target.value as DataType)}
+                                        onChange={(e) => onUpdateType(v.id, e.target.value as DataType)}
                                     >
                                         {types.map(t => <option key={t} value={t} className="bg-[#2d2d2d]">{t}</option>)}
                                     </select>
                                 </td>
-                                <td className="p-1 px-2">
-                                    <input 
-                                        className="bg-transparent border border-transparent text-gray-300 w-full text-[12px] p-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-sm"
+                                <td className="py-0.5 px-2">
+                                    <input
+                                        className="bg-transparent border border-transparent text-neutral-400 w-full text-xs px-1 py-0.5 focus:border-accent focus:bg-neutral-800 focus:outline-none rounded-xs"
                                         value={v.displayName}
-                                        placeholder="..."
-                                        onChange={(e) => onUpdateDisplay(v.name, e.target.value)}
+                                        placeholder="—"
+                                        onChange={(e) => onUpdateDisplay(v.id, e.target.value)}
                                     />
                                 </td>
-                                <td className="p-1 px-2">
+                                <td className="py-0.5 px-2">
                                     {v.dataType === 'BOOL' ? (
-                                        <span 
-                                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer inline-block w-10 text-center select-none ${v.value ? 'bg-[#1e5e1e] text-[#4ec9b0]' : 'bg-[#5e1e1e] text-[#f14c4c]'}`}
-                                            onClick={() => onToggle(v.name)}
+                                        <button
+                                            type="button"
+                                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer inline-block w-12 text-center ${v.value ? 'bg-[#1e5e1e] text-[#4ec9b0]' : 'bg-[#5e1e1e] text-[#f14c4c]'}`}
+                                            onClick={() => onToggle(v.id)}
                                         >
                                             {v.value ? 'TRUE' : 'FALSE'}
-                                        </span>
+                                        </button>
                                     ) : (
-                                        <input 
+                                        <input
                                             type="number"
-                                            className="text-[#00f0ff] font-mono text-[11px] bg-black/30 px-1 rounded w-full border border-transparent focus:border-accent outline-none"
-                                            value={typeof v.value === 'number' ? v.value : 0}
-                                            onChange={(e) => onUpdateValue(v.name, parseFloat(e.target.value))}
+                                            className="text-[#00f0ff] font-mono text-xs bg-black/30 px-1.5 py-0.5 rounded-xs w-full border border-transparent focus:border-accent outline-none"
+                                            value={typeof v.value === 'number' && !Number.isNaN(v.value) ? v.value : 0}
+                                            onChange={(e) => {
+                                                const val = e.target.value.trim();
+                                                if (val === '') { onUpdateValue(v.id, 0); return; }
+                                                const parsed = parseFloat(val);
+                                                if (!Number.isNaN(parsed)) onUpdateValue(v.id, parsed);
+                                            }}
                                             step={v.dataType === 'REAL' ? 0.1 : 1}
                                         />
                                     )}
                                 </td>
-                                <td className="p-1 px-2 text-center">
-                                    <button 
-                                        className="text-[#d9534f] hover:text-red-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity"
-                                        onClick={() => onDelete(v.name)}
+                                <td className="py-0.5 px-2 text-center">
+                                    <button
+                                        type="button"
+                                        title="Delete tag"
+                                        className="text-neutral-500 hover:text-red-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                                        onClick={() => onDelete(v.id)}
                                     >
                                         ✕
                                     </button>
                                 </td>
                             </tr>
                         ))}
-                        {(activeTab === 'IO' ? ioVars : internalVars).length === 0 && (
+                        {visibleVars.length === 0 && (
                             <tr>
-                                <td colSpan={6} className="text-center p-4 text-gray-600 italic">
-                                    No {activeTab === 'IO' ? 'I/O mapped' : 'internal'} variables found.
+                                <td colSpan={activeTab === 'IO' ? 6 : 5} className="text-center p-4 text-neutral-600 text-xs">
+                                    No tags
                                 </td>
                             </tr>
                         )}

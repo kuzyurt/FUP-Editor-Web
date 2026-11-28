@@ -1,4 +1,3 @@
-
 export interface Point {
     x: number;
     y: number;
@@ -14,22 +13,22 @@ export interface NodeData {
     type: string;
     x: number;
     y: number;
-    inputs: (boolean | number)[]; 
-    state: boolean | number;      
+    inputs: (boolean | number)[];
+    state: boolean | number;
     varName: string | null;
     customIn?: number;
     customLabel?: string;
     prevClk?: boolean;
     props?: Record<string, any>;
-    prevInputs?: boolean[]; 
-    lockedType?: IOType; // User-forced type override
+    prevInputs?: boolean[];
+    lockedType?: IOType;
 }
 
 export interface Connection {
     id: number;
-    from: number; 
-    to: number;   
-    inPort: number; 
+    from: number;
+    to: number;
+    inPort: number;
     color?: string;
     path?: Point[];
 }
@@ -37,7 +36,7 @@ export interface Connection {
 export interface Variable {
     id: number;
     name: string;
-    address: string; 
+    address: string;
     dataType: DataType;
     displayName: string;
     value: boolean | number;
@@ -51,9 +50,9 @@ export interface BlockDef {
     c: string;
     labels?: string[];
     props?: Record<string, any>;
-    inTypes?: IOType[]; 
-    outType?: IOType;   
-    typeConstraint?: 'HOMOGENEOUS' | 'INPUTS_MATCH'; 
+    inTypes?: IOType[];
+    outType?: IOType;
+    typeConstraint?: 'HOMOGENEOUS' | 'INPUTS_MATCH';
 }
 
 export interface AppState {
@@ -66,4 +65,5 @@ export interface AppState {
 
 export interface CanvasHandle {
     getExportImage: (format?: 'image/jpeg' | 'image/png') => string;
+    resetView: () => void;
 }
