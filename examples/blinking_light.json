@@ -1,19 +1,24 @@
 {
     "nodes": [
-        { "id": 1, "type": "INPUT", "x": 60, "y": 60, "inputs": [], "state": false, "varName": "Enable" },
-        { "id": 2, "type": "NOT", "x": 260, "y": 200, "inputs": [false], "state": false, "varName": null },
-        { "id": 3, "type": "TON", "x": 260, "y": 60, "inputs": [false], "state": false, "varName": null, "props": { "preset": 1000, "acc": 0 } },
-        { "id": 4, "type": "OUTPUT", "x": 460, "y": 70, "inputs": [false], "state": false, "varName": "Light" }
+        { "id": 1, "type": "INPUT", "x": 40, "y": 80, "inputs": [], "state": false, "varName": "Enable" },
+        { "id": 2, "type": "AND", "x": 180, "y": 80, "inputs": [false, true], "state": false, "varName": null },
+        { "id": 3, "type": "TON", "x": 300, "y": 80, "inputs": [false], "state": false, "varName": null, "customLabel": "TON_ON", "props": { "preset": 1000, "acc": 0 } },
+        { "id": 4, "type": "TON", "x": 440, "y": 180, "inputs": [false], "state": false, "varName": null, "customLabel": "TON_OFF", "props": { "preset": 1000, "acc": 0 } },
+        { "id": 5, "type": "NOT", "x": 260, "y": 190, "inputs": [false], "state": true, "varName": null },
+        { "id": 6, "type": "OUTPUT", "x": 560, "y": 85, "inputs": [false], "state": false, "varName": "Light" }
     ],
     "connections": [
-        { "id": 101, "from": 1, "to": 3, "inPort": 0 },
-        { "id": 102, "from": 3, "to": 2, "inPort": 0 },
-        { "id": 103, "from": 3, "to": 4, "inPort": 0 }
+        { "id": 101, "from": 1, "to": 2, "inPort": 0, "path": [{ "x": 130, "y": 105 }, { "x": 155, "y": 105 }, { "x": 155, "y": 100 }, { "x": 180, "y": 100 }] },
+        { "id": 102, "from": 5, "to": 2, "inPort": 1, "path": [{ "x": 320, "y": 210 }, { "x": 340, "y": 210 }, { "x": 340, "y": 160 }, { "x": 155, "y": 160 }, { "x": 155, "y": 120 }, { "x": 180, "y": 120 }] },
+        { "id": 103, "from": 2, "to": 3, "inPort": 0, "path": [{ "x": 240, "y": 110 }, { "x": 300, "y": 110 }] },
+        { "id": 104, "from": 3, "to": 6, "inPort": 0, "path": [{ "x": 400, "y": 110 }, { "x": 560, "y": 110 }] },
+        { "id": 105, "from": 3, "to": 4, "inPort": 0, "path": [{ "x": 400, "y": 110 }, { "x": 420, "y": 110 }, { "x": 420, "y": 210 }, { "x": 440, "y": 210 }] },
+        { "id": 106, "from": 4, "to": 5, "inPort": 0, "path": [{ "x": 540, "y": 210 }, { "x": 560, "y": 210 }, { "x": 560, "y": 265 }, { "x": 240, "y": 265 }, { "x": 240, "y": 210 }, { "x": 260, "y": 210 }] }
     ],
     "variables": [
         { "id": 1, "name": "Enable", "address": "%I0.0", "dataType": "BOOL", "displayName": "Master Switch", "value": false },
         { "id": 2, "name": "Light", "address": "%Q0.0", "dataType": "BOOL", "displayName": "Blinking Output", "value": false }
     ],
-    "nextId": 5,
+    "nextId": 7,
     "nextVarId": 3
 }

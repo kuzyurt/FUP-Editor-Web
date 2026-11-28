@@ -1,4 +1,3 @@
-
 import React, { useMemo } from 'react';
 import { NodeData, Connection, Variable } from '../../core/types';
 import { generateTruthTableData } from '../../engine/truthTableGenerator';
@@ -11,121 +10,114 @@ interface TruthTableModalProps {
 }
 
 const TruthTableModal: React.FC<TruthTableModalProps> = ({ nodes, connections, variables, onClose }) => {
-    
-    // Memoize the expensive generation
-    const tableData = useMemo(() => {
+    const result = useMemo(() => {
         return generateTruthTableData(nodes, connections, variables);
     }, [nodes, connections, variables]);
 
+    const tableData = result.rows;
     const hasData = tableData.length > 0;
     const isSeq = hasData && tableData[0].isSequential;
-    
+
     const inputHeaders = hasData ? tableData[0].inputs.map(i => i.name) : [];
     const stateHeaders = hasData ? tableData[0].states.map(s => s.name) : [];
     const outputHeaders = hasData ? tableData[0].outputs.map(o => o.name) : [];
 
     return (
-        <div className="fixed inset-0 bg-black/80 flex justify-center items-center z-[2000] p-6 backdrop-blur-sm">
-            <div className="bg-[#1e1e1e] border border-[#444] rounded-lg shadow-2xl w-full max-w-6xl flex flex-col h-[85vh] animate-float">
-                {/* Header */}
-                <div className="flex justify-between items-center p-4 border-b border-[#333] bg-[#252526] rounded-t-lg">
-                    <div className="flex flex-col">
-                        <div className="flex items-center gap-2">
-                            <span className="text-xl">📊</span>
-                            <h3 className="text-[#eee] font-bold text-base tracking-wider">
-                                {isSeq ? 'STATE TRANSITION TABLE' : 'TRUTH TABLE'}
-                            </h3>
-                        </div>
-                        {isSeq && <span className="text-[#f88] text-[10px] uppercase font-bold mt-1">Sequential Logic Detected • Showing Q(t) → Q(t+1)</span>}
+        <div className="fixed inset-0 bg-black/80 flex justify-center items-center z-[2000] p-6 backdrop-blur-xs">
+            <div className="bg-bg-dark border border-border-col rounded-md shadow-2xl w-full max-w-6xl flex flex-col h-[85vh]">
+                <div className="flex justify-between items-center px-4 py-2.5 border-b border-neutral-800 bg-panel-bg rounded-t-md">
+                    <div className="flex items-center gap-3">
+                        <h3 className="text-neutral-100 font-semibold text-xs tracking-wider uppercase">
+                            {isSeq ? 'State Transition Table' : 'Truth Table'}
+                        </h3>
+                        {isSeq && (
+                            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-950/60 text-purple-200 border border-purple-700/50">
+                                Q(t) → Q(t+1)
+                            </span>
+                        )}
+                        {result.isTruncated && (
+                            <span className="text-[11px] px-2 py-0.5 rounded bg-amber-950/70 text-amber-200 border border-amber-700/60">
+                                {result.includedNames.length}/{result.totalInputCount} inputs shown (omitted: {result.truncatedNames.join(', ')})
+                            </span>
+                        )}
                     </div>
-                    <button onClick={onClose} className="text-[#888] hover:text-white font-bold text-xl px-2 transition-colors">✕</button>
+                    <button type="button" onClick={onClose} aria-label="Close" className="text-neutral-400 hover:text-white text-sm px-1.5 py-0.5 rounded cursor-pointer">✕</button>
                 </div>
 
-                {/* Content */}
-                <div className="flex-grow overflow-auto bg-[#1a1a1a] custom-scrollbar relative">
+                <div className="flex-grow overflow-auto bg-[#161616] relative">
                     {!hasData ? (
-                        <div className="flex flex-col items-center justify-center h-full text-gray-500">
-                            <span className="text-4xl mb-2">🔌</span>
-                            <p>No Boolean Inputs or State Blocks found.</p>
-                            <p className="text-xs mt-2">Add Inputs, Push Buttons, Sensors, or Flip-Flops.</p>
+                        <div className="flex flex-col items-center justify-center h-full text-neutral-500 text-xs">
+                            <p>No inputs or state blocks on canvas.</p>
                         </div>
                     ) : (
                         <table className="w-full border-collapse text-xs font-mono">
                             <thead className="sticky top-0 z-10 shadow-md">
                                 <tr>
-                                    {/* Inputs */}
                                     {inputHeaders.map((h, i) => (
-                                        <th key={`h-in-${i}`} className="p-3 bg-[#2d4a5a] text-[#ddd] text-left border-b border-[#444] border-r border-[#444] last:border-r-0 min-w-[80px]">
-                                            IN: {h}
+                                        <th key={`h-in-${i}`} className="px-3 py-2 bg-[#233b48] text-neutral-200 text-left border-b border-neutral-700 border-r border-neutral-700 min-w-[76px]">
+                                            {h}
                                         </th>
                                     ))}
-                                    
-                                    {/* Current State */}
+
                                     {stateHeaders.map((h, i) => (
-                                        <th key={`h-st-${i}`} className="p-3 bg-[#5a4a2d] text-[#ddd] text-left border-b border-[#444] border-r border-[#444] last:border-r-0 min-w-[100px]">
-                                            State(t): {h}
+                                        <th key={`h-st-${i}`} className="px-3 py-2 bg-[#4a3e23] text-neutral-200 text-left border-b border-neutral-700 border-r border-neutral-700 min-w-[88px]">
+                                            {h}(t)
                                         </th>
                                     ))}
 
-                                    <th className="w-[4px] bg-[#444] p-0"></th>
+                                    <th className="w-[3px] bg-neutral-600 p-0"></th>
 
-                                    {/* Next State (If Sequential) */}
                                     {isSeq && stateHeaders.map((h, i) => (
-                                        <th key={`h-nst-${i}`} className="p-3 bg-[#4a2d5a] text-[#ddd] text-left border-b border-[#444] border-r border-[#444] last:border-r-0 min-w-[100px]">
-                                            State(t+1): {h}
+                                        <th key={`h-nst-${i}`} className="px-3 py-2 bg-[#3c234a] text-neutral-200 text-left border-b border-neutral-700 border-r border-neutral-700 min-w-[96px]">
+                                            {h}(t+1)
                                         </th>
                                     ))}
 
-                                    {/* Outputs */}
                                     {outputHeaders.map((h, i) => (
-                                        <th key={`h-out-${i}`} className="p-3 bg-[#5a2d2d] text-[#ddd] text-left border-b border-[#444] border-r border-[#444] last:border-r-0 min-w-[80px]">
-                                            OUT: {h}
+                                        <th key={`h-out-${i}`} className="px-3 py-2 bg-[#4a2323] text-neutral-200 text-left border-b border-neutral-700 border-r border-neutral-700 last:border-r-0 min-w-[76px]">
+                                            {h}
                                         </th>
                                     ))}
                                 </tr>
                             </thead>
                             <tbody>
                                 {tableData.map((row, rIdx) => (
-                                    <tr key={rIdx} className="hover:bg-[#333] transition-colors border-b border-[#2a2a2a]">
-                                        {/* Inputs */}
+                                    <tr key={rIdx} className="hover:bg-neutral-800/70 transition-colors border-b border-neutral-800/80">
                                         {row.inputs.map((inp, cIdx) => (
-                                            <td key={`in-${rIdx}-${cIdx}`} className={`p-2 border-r border-[#333] ${inp.value ? 'text-[#4ec9b0] font-bold bg-[#1e2e2e]' : 'text-[#666]'}`}>
+                                            <td key={`in-${rIdx}-${cIdx}`} className={`px-3 py-1.5 border-r border-neutral-800 ${inp.value ? 'text-[#4ec9b0] font-bold bg-[#1a2b2b]' : 'text-neutral-500'}`}>
                                                 {inp.value ? '1' : '0'}
                                             </td>
                                         ))}
 
-                                        {/* Current State */}
                                         {row.states.map((st, cIdx) => (
-                                            <td key={`st-${rIdx}-${cIdx}`} className={`p-2 border-r border-[#333] ${st.current ? 'text-[#e5c07b] font-bold bg-[#2e2e1e]' : 'text-[#666]'}`}>
+                                            <td key={`st-${rIdx}-${cIdx}`} className={`px-3 py-1.5 border-r border-neutral-800 ${st.current ? 'text-[#e5c07b] font-bold bg-[#292619]' : 'text-neutral-500'}`}>
                                                 {st.current ? '1' : '0'}
                                             </td>
                                         ))}
 
-                                        <td className="bg-[#2a2a2a]"></td>
+                                        <td className="bg-neutral-700/60"></td>
 
-                                        {/* Next State */}
                                         {isSeq && row.states.map((st, cIdx) => (
-                                            <td key={`nst-${rIdx}-${cIdx}`} className={`p-2 border-r border-[#333] ${st.next ? 'text-[#c678dd] font-bold bg-[#2e1e2e]' : 'text-[#666]'}`}>
+                                            <td key={`nst-${rIdx}-${cIdx}`} className={`px-3 py-1.5 border-r border-neutral-800 ${st.next ? 'text-[#c678dd] font-bold bg-[#281b2e]' : 'text-neutral-500'}`}>
                                                 {st.next ? '1' : '0'}
-                                                {st.next !== st.current && <span className="ml-2 opacity-50 text-[10px]">↺</span>}
+                                                {st.next !== st.current && <span className="ml-1.5 text-amber-400 text-[10px]">↻</span>}
                                             </td>
                                         ))}
 
-                                        {/* Outputs */}
                                         {row.outputs.map((out, cIdx) => {
                                             let displayVal = '0';
-                                            let style = 'text-[#666]';
-                                            
+                                            let style = 'text-neutral-500';
+
                                             if (typeof out.value === 'boolean') {
                                                 displayVal = out.value ? '1' : '0';
-                                                if(out.value) style = 'text-[#f88] font-bold bg-[#2e1e1e]';
+                                                if (out.value) style = 'text-[#f88] font-bold bg-[#2b1a1a]';
                                             } else {
                                                 displayVal = String(Number(out.value).toFixed(2));
                                                 style = 'text-[#4fc1ff]';
                                             }
 
                                             return (
-                                                <td key={`out-${rIdx}-${cIdx}`} className={`p-2 border-r border-[#333] ${style}`}>
+                                                <td key={`out-${rIdx}-${cIdx}`} className={`px-3 py-1.5 border-r border-neutral-800 last:border-r-0 ${style}`}>
                                                     {displayVal}
                                                 </td>
                                             );
@@ -137,17 +129,12 @@ const TruthTableModal: React.FC<TruthTableModalProps> = ({ nodes, connections, v
                     )}
                 </div>
 
-                {/* Footer */}
-                <div className="p-3 border-t border-[#333] bg-[#252526] flex justify-between items-center rounded-b-lg">
-                    <div className="text-[#666] text-xs">
-                        {isSeq ? 
-                            "* System includes memory elements. Table permutes Inputs AND Internal States." : 
-                            "* Shows steady-state Combinational Logic."
-                        }
-                    </div>
-                    <button 
+                <div className="px-4 py-2.5 border-t border-neutral-800 bg-panel-bg flex justify-between items-center rounded-b-md">
+                    <span className="text-neutral-500 text-[11px] font-mono">{tableData.length} rows</span>
+                    <button
+                        type="button"
                         onClick={onClose}
-                        className="bg-accent text-white px-5 py-1.5 rounded text-xs font-bold hover:opacity-90 shadow-lg"
+                        className="bg-accent text-white px-4 py-1.5 rounded text-xs font-medium hover:opacity-90 cursor-pointer"
                     >
                         Close
                     </button>
